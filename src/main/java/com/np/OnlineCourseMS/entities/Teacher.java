@@ -24,4 +24,10 @@ public class Teacher extends  User{
 
     @OneToMany(mappedBy = "teacher")
     private List<Course> courses = new ArrayList<>();
+
+    public Teacher(String username, String password, String email, BigDecimal newWorth, String education) {
+        super(username, password, email);
+        this.newWorth = newWorth;
+        this.education = education;
+    }
 }
