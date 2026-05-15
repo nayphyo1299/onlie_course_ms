@@ -1,5 +1,6 @@
 package com.np.OnlineCourseMS.entities;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,6 +19,7 @@ public class Course {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(unique = true)
     private String title;
     @Column(columnDefinition = "text")
     private String description;
@@ -29,6 +31,7 @@ public class Course {
 
     @ManyToOne
     @JoinColumn(name = "category_id")
+    @JsonBackReference
     private Category category;
 
     @ElementCollection(fetch = FetchType.EAGER)
@@ -39,7 +42,8 @@ public class Course {
 
     }
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.EAGER)
+    @JsonBackReference
     private Teacher teacher;
 
     @OneToMany(mappedBy = "course")
