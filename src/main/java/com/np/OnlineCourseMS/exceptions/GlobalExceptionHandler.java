@@ -10,7 +10,15 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(SiteOwnerNotFound.class)
+    public ResponseEntity<String> siteOwnerNotFound(SiteOwnerNotFound sonf){
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(sonf.getMessage());
+    }
 
+    @ExceptionHandler(StudentNotFoundException.class)
+    public ResponseEntity<String > studentNotFound(StudentNotFoundException snf){
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(snf.getMessage());
+    }
 
     @ExceptionHandler(UserNameNotFoundException.class)
     public ResponseEntity<String> userNameNotFound(UserNameNotFoundException unf){

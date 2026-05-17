@@ -49,7 +49,7 @@ public class Course {
     @OneToMany(mappedBy = "course")
     private List<StudentCourse> studentCourses = new ArrayList<>();
 
-    private void addStudentCourse(StudentCourse stCourse){
+    public void addStudentCourse(StudentCourse stCourse){
         studentCourses.add(stCourse);
         stCourse.setCourse(this);
     }

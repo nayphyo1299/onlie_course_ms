@@ -35,6 +35,16 @@ public class CourseResponse {
         this.teacherName = teacherName;
     }
 
+    public CourseResponse(Long id, String title, String description, BigDecimal fees, int studentCount, String imageBase64, String categoryName, String teacherName) {
+        this.id = id;
+        this.title = title;
+        this.description = description;
+        this.fees = fees;
+        this.studentCount = studentCount;
+        this.imageBase64 = imageBase64;
+        this.categoryName = categoryName;
+        this.teacherName = teacherName;
+    }
 
     public static  CourseResponse fromEntity(Course course){
         return new CourseResponse(
